@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b67">
+<link rel="manifest" href="manifest.webmanifest">
+<title>日本語→英語 瞬間英作文</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#172033;background:#f3f6fa}
+*{box-sizing:border-box}body{margin:0}header{background:#173b67;color:white;padding:18px 16px;text-align:center}
+header h1{font-size:1.2rem;margin:0}main{max-width:620px;margin:0 auto;padding:18px 14px 36px}
+.panel{background:white;border-radius:16px;padding:18px;margin:0 0 14px;box-shadow:0 2px 10px #162b4610}
+h2{font-size:1.05rem;margin:0 0 12px}.muted{color:#667085;font-size:.9rem}
+button,.file-label,select{font:inherit;border-radius:11px;padding:12px 14px;border:1px solid #cbd5e1;background:white;color:#172033}
+button{cursor:pointer;font-weight:650}button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:#173b67;color:white;border-color:#173b67}.full{width:100%}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+select{width:100%;margin:6px 0 12px}.file-label{display:block;text-align:center;cursor:pointer;background:#f8fafc}
+input[type=file]{display:none}.question{font-size:1.7rem;font-weight:700;text-align:center;line-height:1.6;padding:26px 8px;min-height:130px;display:grid;place-items:center}
+.answer{font-size:1.35rem;font-weight:650;text-align:center;line-height:1.5;padding:16px 8px;color:#137547;min-height:74px}
+.actions button{font-size:1.1rem;padding:17px}.correct{border:2px solid #169b59;color:#137547;background:#f0fff6}.wrong{border:2px solid #d04444;color:#b42318;background:#fff5f5}
+.progress{height:9px;background:#e7edf4;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;background:#23845b;width:0}
+.hidden{display:none!important}.notice{padding:10px 12px;background:#eff6ff;border-radius:10px;color:#244b75;font-size:.9rem}
+.small{font-size:.82rem}.spacer{height:4px}
+footer{text-align:center;color:#667085;font-size:.8rem;padding:8px}
+</style>
+</head>
+<body>
+<header><h1>日本語 → 英語 瞬間英作文</h1></header>
+<main>
+<section id="home" class="panel">
+<h2>問題セットを選択</h2>
+<p class="muted">CSVファイルを追加するか、サンプル問題で始めてください。</p>
+<select id="setSelect" aria-label="問題セット"></select>
+<div class="row">
+<button id="startBtn" class="primary">選択したセットを開始</button>
+<button id="resumeBtn">続きから再開</button>
+</div>
+<p id="savedInfo" class="muted small"></p>
+<div class="spacer"></div>
+<label class="file-label" for="csvFiles">＋ CSVファイルを追加（複数選択可）</label>
+<input id="csvFiles" type="file" accept=".csv,text/csv" multiple>
+<p class="muted small">CSVは1行目が「日本語,英語」、2行目以降が問題です。1ファイル30問を推奨します。</p>
+<div id="homeMsg" class="notice hidden"></div>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="panel">
+<div class="row"><span id="setName" class="muted"></span><span id="roundLabel" class="muted" style="text-align:right"></span></div>
+<h2 id="count" style="text-align:center;margin-top:12px">第1問</h2>
+<div class="progress"><div id="progressBar" class="bar"></div></div>
+<div id="progressText" class="muted small" style="text-align:center"></div>
+<div id="japanese" class="question"></div>
+<div class="row">
+<button id="playJa">🔊 日本語を再生</button>
+<button id="playEn" disabled>🔊 英語を再生</button>
+</div>
+<div id="english" class="answer">英語は3秒後に表示されます</div>
+<div class="actions row">
+<button id="yesBtn" class="correct" disabled>○ 正解</button>
+<button id="noBtn" class="wrong" disabled>× 不正解</button>
+</div>
+<p id="quizMsg" class="muted small" style="text-align:center"></p>
+<button id="backHome" class="full">問題セット選択に戻る</button>
+</div>
+</section>
+
+<section id="done" class="panel hidden">
+<h2>全問正解です！</h2>
+<p id="doneText"></p>
+<button id="doneHome" class="primary full">問題セット選択に戻る</button>
+</section>
+<footer>学習データはこの端末のブラウザ内に保存されます。</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
